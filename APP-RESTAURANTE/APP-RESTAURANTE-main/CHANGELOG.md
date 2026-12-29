@@ -1,0 +1,324 @@
+
+
+
+
+\# APP RESTAURANTE — HISTORIAL DE CAMBIOS
+
+
+
+\*\*Documento:\*\* CHANGELOG.md  
+
+\*\*Proyecto:\*\* APP RESTAURANTE  
+
+\*\*Organización:\*\* PanoramaCafe  
+
+\*\*Formato:\*\* Historial cronológico de cambios técnicos y funcionales.
+
+
+
+Este documento registra las modificaciones realizadas al proyecto. Su objetivo es mantener trazabilidad y facilitar la continuidad entre sesiones de desarrollo.
+
+
+
+\---
+
+
+
+\## \[2026-12-24] — Inicialización del control de versiones
+
+
+
+\*\*Categoría:\*\* Infraestructura y control de versiones.
+
+
+
+\### Cambios realizados
+
+
+
+\- Instalación de Git para Windows.
+
+\- Configuración de identidad global:
+
+&#x20; - Usuario: PanoramaCafe.
+
+&#x20; - Correo: panoramaacaffe@gmail.com.
+
+\- Inicialización del repositorio Git local.
+
+\- Configuración de la rama principal `main`.
+
+\- Configuración del repositorio remoto `origin`.
+
+\- Conexión con GitHub.
+
+\- Verificación del archivo `.gitignore`.
+
+\- Confirmación de exclusión de `.env.local`.
+
+\- Confirmación de exclusión de `node\_modules/`.
+
+\- Confirmación de exclusión de `dist/`.
+
+
+
+\### Primer commit
+
+
+
+\- Identificador: `0105731`.
+
+\- Mensaje: `Initial commit - APP RESTAURANTE`.
+
+\- Archivos registrados: 27.
+
+\- Líneas agregadas: 4,887.
+
+
+
+\### Respaldo remoto
+
+
+
+\- Repositorio: `PanoramaCafe/APP-RESTAURANTE`.
+
+\- Visibilidad: privado.
+
+\- Rama: `main`.
+
+\- Primera publicación realizada correctamente mediante `git push`.
+
+
+
+\### Resultado
+
+
+
+Repositorio local y remoto conectados y sincronizados.
+
+
+
+\---
+
+
+
+\## \[2026-12-24] — Consolidación documental del proyecto
+
+
+
+\*\*Categoría:\*\* Documentación y continuidad.
+
+
+
+\### Documentos creados
+
+
+
+\- `PROJECT\_CONTEXT.md`
+
+\- `CURRENT\_STATUS.md`
+
+\- `CHANGELOG.md`
+
+
+
+\### Objetivo
+
+
+
+Establecer documentación permanente para conservar:
+
+
+
+\- Visión general.
+
+\- Arquitectura.
+
+\- Estado técnico.
+
+\- Decisiones.
+
+\- Cambios históricos.
+
+\- Pendientes.
+
+
+
+\### Resultado
+
+
+
+Documentación inicial de continuidad en construcción.
+
+
+
+\---
+
+
+
+\## \[2026-12-24] — Estado inicial de Supabase documentado
+
+
+
+\*\*Categoría:\*\* Backend y seguridad.
+
+
+
+\### Antecedentes
+
+
+
+Se documentaron las migraciones remotas 005 a 010, aplicadas antes de la creación de este historial.
+
+
+
+\### Cambios registrados
+
+
+
+\- Identidad de administración general.
+
+\- Catálogo de permisos.
+
+\- Asignación de permisos por rol.
+
+\- Excepciones individuales.
+
+\- Refuerzo de políticas RLS.
+
+\- Protección de funciones operativas.
+
+\- Control de permisos de clientes y equipo.
+
+
+
+\### Observación
+
+
+
+Este registro documenta cambios previamente realizados y no representa una nueva aplicación de migraciones en esta fecha.
+
+
+
+La sincronización del historial SQL local permanece pendiente.
+
+
+
+\---
+
+
+
+\## Plantilla para futuros cambios
+
+
+
+Cada modificación importante deberá registrarse utilizando esta estructura:
+
+
+
+\### \[AAAA-MM-DD] — Nombre del cambio
+
+
+
+\*\*Categoría:\*\* Frontend / Backend / Seguridad / Base de datos / Arquitectura / Infraestructura / Documentación.
+
+
+
+\*\*Objetivo:\*\*
+
+
+
+Descripción del propósito del cambio.
+
+
+
+\*\*Archivos modificados:\*\*
+
+
+
+\- Ruta del archivo.
+
+\- Ruta del archivo.
+
+
+
+\*\*Cambios realizados:\*\*
+
+
+
+\- Descripción concreta.
+
+\- Descripción concreta.
+
+
+
+\*\*Validaciones:\*\*
+
+
+
+\- Pruebas ejecutadas.
+
+\- Resultados obtenidos.
+
+
+
+\*\*Impacto:\*\*
+
+
+
+Descripción de las funcionalidades afectadas.
+
+
+
+\*\*Pendientes:\*\*
+
+
+
+Problemas o tareas que continúan abiertas.
+
+
+
+\*\*Commit:\*\*
+
+
+
+Identificador del commit relacionado, cuando exista.
+
+
+
+\---
+
+
+
+\## Reglas de mantenimiento
+
+
+
+1\. Registrar cambios reales, no planes.
+
+2\. No eliminar registros anteriores.
+
+3\. Mantener el orden cronológico.
+
+4\. Identificar archivos modificados.
+
+5\. Registrar pruebas y resultados.
+
+6\. Identificar cambios que afecten a Supabase.
+
+7\. Documentar cambios de seguridad.
+
+8\. Registrar correcciones y regresiones.
+
+9\. Vincular los cambios con sus commits cuando sea posible.
+
+10\. No declarar una tarea terminada sin evidencia de validación.
+
+
+
+\---
+
+
+
+\*\*FIN DE CHANGELOG.md\*\*
+
