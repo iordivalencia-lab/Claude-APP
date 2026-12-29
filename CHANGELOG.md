@@ -339,3 +339,9 @@ Identificador del commit relacionado, cuando exista.
 
 - Recuperadas 001–010 desde Supabase a `supabase/migrations/` (idénticas por MD5).
 - `supabase/seed_desarrollo.sql`: paso previo a la 005 en una base vacía.
+
+
+## 2026-12-29 — PWA y publicación
+
+- Manifiesto, iconos y service worker; la portada permite entrar escribiendo la clave del negocio.
+- Publicación automática en GitHub Pages desde `main`, contra la base de desarrollo.

@@ -4,6 +4,7 @@
   Route,
   Navigate,
   useParams,
+  useNavigate,
 } from "react-router-dom";
 
 import { useAuthStore } from "./features/auth/useAuthStore";
@@ -13,6 +14,9 @@ import { DashboardLayout } from "./features/store-tablet/DashboardLayout";
 import "./App.css";
 
 function HomePage() {
+  // La app instalada abre aquí y no tiene barra de direcciones.
+  const navigate = useNavigate();
+
   return (
     <main
       style={{
@@ -38,8 +42,26 @@ function HomePage() {
         <h1>APP RESTAURANTE</h1>
         <p>Plataforma de gestión multi-restaurante.</p>
         <p style={{ color: "#64748b" }}>
-          Para acceder al panel, utiliza la dirección de tu restaurante.
+          Escribe la clave de tu restaurante para entrar al panel.
         </p>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const slug = String(new FormData(event.currentTarget).get("slug") ?? "").trim().toLowerCase();
+            if (slug) void navigate(`/panel/${encodeURIComponent(slug)}`);
+          }}
+          style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}
+        >
+          <input
+            name="slug"
+            aria-label="Clave del restaurante"
+            placeholder="clave-del-restaurante"
+            autoCapitalize="none"
+            required
+            style={{ padding: 10, fontSize: 16 }}
+          />
+          <button type="submit" style={{ padding: "10px 18px", fontSize: 16 }}>Entrar</button>
+        </form>
       </section>
     </main>
   );
@@ -110,7 +132,7 @@ function AppRoutes() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AppRoutes />
     </BrowserRouter>
   );
