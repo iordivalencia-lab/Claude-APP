@@ -620,3 +620,10 @@ La primera actividad será la auditoría técnica sin modificaciones del código
 
 \*\*FIN DE NEXT\_TASK.md\*\*
 
+
+
+## Continuación (2026-12-28)
+
+1. Ejecutar `supabase/inspeccion_migraciones.sql` y `supabase/inspeccion_esquema.sql` en Supabase (solo lectura) y compartir el resultado.
+2. Con eso: versionar las migraciones exactas, auditar RLS y construir Productos y categorías sobre las tablas existentes.
+3. La visibilidad de módulos usa el rol; falta usar los permisos individuales de la base de datos.

@@ -48,9 +48,11 @@ function HomePage() {
 function StorePanelPage({
   auth,
   storeSlug,
+  requestedTab,
 }: {
   auth: ReturnType<typeof useAuthStore>;
   storeSlug: string;
+  requestedTab?: string;
 }) {
   const membership = auth.memberships.find(
     (item) => item.store.slug === storeSlug
@@ -62,6 +64,9 @@ function StorePanelPage({
 
   return (
     <DashboardLayout
+      key={membership.store_id}
+      storeSlug={storeSlug}
+      requestedTab={requestedTab}
       storeId={membership.store_id}
       storeName={membership.store.name}
       accentColor={membership.store.accent_color}
@@ -77,11 +82,11 @@ function PanelRoute({
 }: {
   auth: ReturnType<typeof useAuthStore>;
 }) {
-  const { slug = "" } = useParams<{ slug: string }>();
+  const { slug = "", module } = useParams<{ slug: string; module?: string }>();
 
   return (
     <StoreRouteGuard storeSlug={slug} auth={auth}>
-      <StorePanelPage auth={auth} storeSlug={slug} />
+      <StorePanelPage auth={auth} storeSlug={slug} requestedTab={module} />
     </StoreRouteGuard>
   );
 }
@@ -94,7 +99,7 @@ function AppRoutes() {
       <Route path="/" element={<HomePage />} />
 
       <Route
-        path="/panel/:slug"
+        path="/panel/:slug/:module?"
         element={<PanelRoute auth={auth} />}
       />
 

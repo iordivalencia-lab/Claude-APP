@@ -322,3 +322,20 @@ Identificador del commit relacionado, cuando exista.
 
 \*\*FIN DE CHANGELOG.md\*\*
 
+
+
+## 2026-12-28 — Acceso y navegación del panel
+
+- Corregido: tras iniciar sesión o recargar podía aparecer por un instante "Cuenta sin restaurante asignado".
+- Corregido: un fallo al cargar membresías se mostraba como cuenta sin restaurante; ahora permite reintentar.
+- Corregido: el panel mostraba "Propietario:" seguido del rol, para cualquier rol.
+- Cada módulo tiene dirección propia (`/panel/:slug/:module`); recargar conserva la sección.
+- Nuevas pruebas (`npm test`) y consultas de solo lectura en `supabase/`.
+- Validación: build, lint, 3 pruebas y prueba en navegador con Supabase simulado. Sin probar contra el Supabase real.
+- Supabase: sin cambios.
+
+
+## 2026-12-28 — Migraciones recuperadas
+
+- Recuperadas 001–010 desde Supabase a `supabase/migrations/` (idénticas por MD5).
+- `supabase/seed_desarrollo.sql`: paso previo a la 005 en una base vacía.

@@ -22,6 +22,7 @@ interface UseAuthStoreReturn {
   isPlatformAdmin: boolean;
   loading: boolean;
   error: string | null;
+  retry: () => void;
   hasStoreAccess: (storeId: string) => boolean;
   setActiveStoreId: (storeId: string) => void;
   signIn: (email: string, password: string) => Promise<void>;
@@ -33,8 +34,16 @@ export function useAuthStore(): UseAuthStoreReturn {
   const [memberships, setMemberships] = useState<StoreMembership[]>([]);
   const [activeStoreId, setActiveStoreIdState] = useState<string | null>(null);
   const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [checkingSession, setCheckingSession] = useState(true);
+  // Identifica para qué usuario (e intento) ya se cargaron las membresías.
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState<string | null>(null);
+
+  const userId = session?.user.id ?? null;
+  const key = userId ? `${userId}:${attempt}` : null;
+  // Se deriva al renderizar: así no hay un instante con sesión y sin membresías.
+  const loading = checkingSession || (key !== null && loadedKey !== key);
 
   useEffect(() => {
     let mounted = true;
@@ -46,7 +55,7 @@ export function useAuthStore(): UseAuthStoreReturn {
 
       if (error) setError(error.message);
       setSession(data.session);
-      setLoading(false);
+      setCheckingSession(false);
     }
 
     void initialize();
@@ -70,10 +79,9 @@ export function useAuthStore(): UseAuthStoreReturn {
       setIsPlatformAdmin(false);
       setActiveStoreIdState(null);
       setError(null);
+      setLoadedKey(null);
 
-      if (!session?.user) return;
-
-      setLoading(true);
+      if (!userId) return;
 
       const { data, error: membershipError } = await supabase
         .from("store_members")
@@ -87,13 +95,13 @@ export function useAuthStore(): UseAuthStoreReturn {
             accent_color
           )
         `)
-        .eq("user_id", session.user.id);
+        .eq("user_id", userId);
 
       if (cancelled) return;
 
       if (membershipError) {
         setError(membershipError.message);
-        setLoading(false);
+        setLoadedKey(key);
         return;
       }
 
@@ -127,7 +135,7 @@ export function useAuthStore(): UseAuthStoreReturn {
       }
 
       setActiveStoreIdState(normalized[0]?.store_id ?? null);
-      setLoading(false);
+      setLoadedKey(key);
     }
 
     void loadMemberships();
@@ -135,7 +143,9 @@ export function useAuthStore(): UseAuthStoreReturn {
     return () => {
       cancelled = true;
     };
-  }, [session?.user.id]);
+  }, [userId, key]);
+
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
 
   const setActiveStoreId = useCallback((storeId: string) => {
     setActiveStoreIdState((current) =>
@@ -179,6 +189,7 @@ export function useAuthStore(): UseAuthStoreReturn {
     isPlatformAdmin,
     loading,
     error,
+    retry,
     hasStoreAccess,
     setActiveStoreId,
     signIn,

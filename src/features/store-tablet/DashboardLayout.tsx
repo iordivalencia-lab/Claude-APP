@@ -1,18 +1,11 @@
 ﻿import "./DashboardLayout.css";
 import { useState } from "react";
-
-export type PanelTab =
-  | "dashboard"
-  | "orders"
-  | "kitchen"
-  | "availability"
-  | "customers"
-  | "loyalty"
-  | "products"
-  | "sales"
-  | "settings";
+import { useNavigate } from "react-router-dom";
+import { resolveTab, ROLE_LABELS, visibleModules, type PanelTab } from "./navigation";
 
 interface DashboardLayoutProps {
+  storeSlug: string;
+  requestedTab?: string;
   storeId: string;
   storeName: string;
   accentColor?: string | null;
@@ -20,24 +13,6 @@ interface DashboardLayoutProps {
   userRole: "owner" | "staff" | "admin";
   onSignOut: () => Promise<void> | void;
 }
-
-interface NavItem {
-  id: PanelTab;
-  label: string;
-  ownerOnly?: boolean;
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { id: "dashboard", label: "Resumen" },
-  { id: "orders", label: "Pedidos" },
-  { id: "kitchen", label: "Cocina" },
-  { id: "availability", label: "Disponibilidad" },
-  { id: "customers", label: "Clientes" },
-  { id: "loyalty", label: "Lealtad / Sellos" },
-  { id: "products", label: "Productos", ownerOnly: true },
-  { id: "sales", label: "Ventas", ownerOnly: true },
-  { id: "settings", label: "Configuración", ownerOnly: true },
-];
 
 const PLACEHOLDERS: Partial<
   Record<PanelTab, { title: string; description: string }>
@@ -77,6 +52,8 @@ const PLACEHOLDERS: Partial<
 };
 
 export function DashboardLayout({
+  storeSlug,
+  requestedTab,
   storeId,
   storeName,
   accentColor = "#172554",
@@ -84,15 +61,13 @@ export function DashboardLayout({
   userRole,
   onSignOut,
 }: DashboardLayoutProps) {
-  const [activeTab, setActiveTab] = useState<PanelTab>("dashboard");
+  const navigate = useNavigate();
+  const activeTab = resolveTab(requestedTab, userRole);
+  const setActiveTab = (tab: PanelTab) =>
+    void navigate(tab === "dashboard" ? `/panel/${storeSlug}` : `/panel/${storeSlug}/${tab}`);
   const [signingOut, setSigningOut] = useState(false);
 
-  const isOwnerOrAdmin =
-    userRole === "owner" || userRole === "admin";
-
-  const visibleItems = NAV_ITEMS.filter(
-    (item) => !item.ownerOnly || isOwnerOrAdmin
-  );
+  const visibleItems = visibleModules(userRole);
 
   const activeItem = visibleItems.find(
     (item) => item.id === activeTab
@@ -122,7 +97,7 @@ export function DashboardLayout({
           <span className="dashboard-section-label">RESTAURANTE</span>
           <strong>{storeName}</strong>
           <span className="dashboard-role">
-            Propietario: {userRole}
+            {ROLE_LABELS[userRole]}
           </span>
         </div>
 
@@ -163,7 +138,7 @@ export function DashboardLayout({
           <div className="dashboard-account">
             <div className="dashboard-account-info">
               <strong>{userEmail}</strong>
-              <span>{userRole}</span>
+              <span>{ROLE_LABELS[userRole]}</span>
             </div>
 
             <button

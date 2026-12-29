@@ -15,6 +15,7 @@ interface AuthState {
   isPlatformAdmin: boolean;
   loading: boolean;
   error: string | null;
+  retry: () => void;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -38,6 +39,7 @@ export function StoreRouteGuard({
     isPlatformAdmin,
     loading,
     error,
+    retry,
     signIn,
     signOut,
   } = auth;
@@ -48,6 +50,17 @@ export function StoreRouteGuard({
 
   if (!session) {
     return <LoginPage onSignIn={signIn} error={error} />;
+  }
+
+  if (memberships.length === 0 && error) {
+    return (
+      <main style={{ padding: 32 }}>
+        <h2>No pudimos comprobar tu acceso</h2>
+        <p>Revisa tu conexión a internet e inténtalo de nuevo.</p>
+        <button onClick={retry}>Reintentar</button>{" "}
+        <button onClick={() => void signOut()}>Cerrar sesión</button>
+      </main>
+    );
   }
 
   if (memberships.length === 0) {
